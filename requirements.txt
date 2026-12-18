@@ -1,0 +1,3 @@
+# Python 3.10+
+# 浏览器通道（api_mode=browser / collector=playwright）需要：
+playwright

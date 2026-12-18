@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Steam 家庭库推荐面板</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>🎮 家庭库推荐面板</h1>
+    <div class="sub" id="fam-line">加载中…</div>
+    <div class="members" id="members"></div>
+  </div>
+  <div class="topbar-right">
+    <div class="updated" id="updated">—</div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="recommend">🎯 游戏推荐</button>
+  <button class="tab" data-tab="deals">🔥 史低好价</button>
+</nav>
+
+<main>
+  <!-- 游戏推荐 -->
+  <section id="panel-recommend" class="panel">
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="搜索游戏名…" />
+      <select id="genre"><option value="">全部类型</option></select>
+      <label class="chk"><input type="checkbox" id="unplayed" /> 只看我没玩过</label>
+      <span class="spacer"></span>
+      <span id="steam-login-state" class="summary">Steam 登录：—</span>
+      <button id="btn-steam-login" class="btn">🔐 登录 Steam</button>
+      <button id="btn-family-refresh" class="btn">⟳ 刷新家庭库</button>
+      <button id="btn-random" class="btn accent">🎲 不知道玩什么？随机抽一个</button>
+    </div>
+    <div class="result-line" id="recommend-line"></div>
+    <div class="grid" id="grid-recommend"></div>
+    <div class="empty" id="recommend-empty" hidden></div>
+  </section>
+
+  <!-- 史低好价（全站） -->
+  <section id="panel-deals" class="panel" hidden>
+    <div class="toolbar">
+      <input id="gq" type="search" placeholder="搜索游戏名…" />
+      <select id="g-min-ratio">
+        <option value="0">好评率不限</option>
+        <option value="80">好评率 ≥ 80%</option>
+        <option value="90">好评率 ≥ 90%</option>
+        <option value="95">好评率 ≥ 95%</option>
+      </select>
+      <select id="g-disc">
+        <option value="0">折扣不限</option>
+        <option value="50">折扣 ≥ 50%</option>
+        <option value="70">折扣 ≥ 70%</option>
+        <option value="80">折扣 ≥ 80%</option>
+        <option value="90">折扣 ≥ 90%</option>
+      </select>
+      <select id="g-sort">
+        <option value="score">综合排序（史低→好评→折扣）</option>
+        <option value="rating">按好评率</option>
+        <option value="discount">按折扣</option>
+      </select>
+      <select id="g-family">
+        <option value="all">库状态：全部</option>
+        <option value="yes">只看我家库</option>
+        <option value="no">只看库里没有</option>
+      </select>
+      <span class="spacer"></span>
+      <span class="summary" id="deals-summary">—</span>
+      <span class="refresh-status" id="refresh-status"></span>
+      <button id="btn-refresh" class="btn primary">⟳ 刷新史低</button>
+    </div>
+    <div class="empty" id="deals-empty" hidden></div>
+    <div class="grid" id="grid-deals"></div>
+  </section>
+</main>
+
+<!-- 随机结果弹层 -->
+<div class="modal-mask" id="random-mask" hidden>
+  <div class="modal">
+    <div class="modal-title">🎲 抽到的游戏</div>
+    <div id="random-body"></div>
+    <div class="modal-actions">
+      <button class="btn" id="btn-random-again">再抽一次</button>
+      <button class="btn" id="btn-close-random">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<button id="back-to-top" title="回到顶部" hidden>↑</button>
+
+<script src="/app.js"></script>
+</body>
+</html>

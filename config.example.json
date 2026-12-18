@@ -1,0 +1,21 @@
+{
+  "steamid": "7656119xxxxxxxxxx",
+  "steam_api_key": "YOUR_STEAM_WEB_API_KEY",
+  "host": "127.0.0.1",
+  "port": 8000,
+  "lang": "schinese",
+  "db_path": "data/library.db",
+  "seed_file": "data/steam_family_test.json",
+  "collector": "auto",
+  "api_mode": "browser",
+  "playwright": {
+    "profile_dir": "data/browser_profile",
+    "headless": false
+  },
+  "price_sources": {
+    "itad_api_key": "YOUR_ITAD_API_KEY"
+  },
+  "meta_limit": 0,
+  "global_deals_pages": 20,
+  "global_deals_page_size": 100
+}

@@ -1,0 +1,14 @@
+# ---- local secrets / personal data (NEVER commit) ----
+config.json
+data/
+*.db
+*.zip
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# misc
+*.log
