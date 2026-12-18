@@ -184,3 +184,11 @@ steam-family-panel/
 - `data/` 整体被 gitignore（library.db、steam_family_test.json、members_profile.json、browser_profile、ms-playwright）
   — 这些含个人 SteamID、家庭组成员、登录 cookie、缓存数据，不进仓库
 - 仓库内不含任何 API key、SteamID、家庭组名单等私密信息
+
+## 一键启动（Windows）
+
+- **`start_panel.bat`**：双击即可（自动找 .venv / py / python → 运行 run.py 并打开 http://127.0.0.1:8000）
+- **`start_panel.vbs`**：静默版（wscript 运行，不弹黑窗）
+- **`create_shortcut.ps1`**：在本机桌面生成 `Steam Family Panel.lnk` → 指向 start_panel.vbs（右键 PowerShell 运行：
+  `powershell -ExecutionPolicy Bypass -File create_shortcut.ps1`）
+- 前提：已 `pip install -r requirements.txt`，并已 `python -m playwright install chromium`
